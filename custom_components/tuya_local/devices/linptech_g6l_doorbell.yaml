@@ -1,0 +1,48 @@
+name: Doorbell
+products:
+  - id: gznianheex1wcv5b
+    manufacturer: Linptech
+    model: G6L
+entities:
+  - entity: event
+    class: doorbell
+    dps:
+      - id: 10
+        type: integer
+        name: event
+        mapping:
+          - dps_val: null
+            value: null
+          - value: ring
+      - id: 10
+        type: integer
+        name: doorbell_call
+  - entity: number
+    name: Ringtone
+    category: config
+    icon: "mdi:music-note"
+    dps:
+      - id: 2
+        type: integer
+        name: value
+        range:
+          min: 1
+          max: 40
+  - entity: number
+    translation_key: volume
+    category: config
+    dps:
+      - id: 3
+        type: integer
+        name: value
+        range:
+          min: 0
+          max: 8
+  - entity: switch
+    name: Mobile notifications
+    category: config
+    icon: "mdi:message-alert"
+    dps:
+      - id: 6
+        type: boolean
+        name: switch
